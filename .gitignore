@@ -1,0 +1,12 @@
+*.apk
+*.idsig
+*.zip
+*.sha256
+*.p12
+*.jks
+*.keystore
+*.img
+*.bin
+*.elf
+*.7z
+module/dist/

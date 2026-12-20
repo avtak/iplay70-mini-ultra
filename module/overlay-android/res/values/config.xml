@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Values from stock U880_B14_V3.0L.3: system/framework/framework-res.apk and
+     product/overlay/FrameworksResCommon_Sys.apk, except supportDoubleTapWake (stock used its own path). -->
+<resources>
+  <bool name="config_voice_capable">false</bool>
+  <bool name="config_sms_capable">false</bool>
+  <bool name="config_mobile_data_capable">false</bool>
+  <bool name="config_supportDoubleTapWake">true</bool>
+  <bool name="config_automatic_brightness_available">true</bool>
+  <!-- v1.5: dimmer indoor auto-brightness curve. Backlight value v gives brightness (v-1)/254, linear
+       (checked against the spline in dumpsys display and raw backlight 3024/8191 at 0.369).
+       v1.2 to v1.4 assumed a 2.24 power, measured while a slider change was bending the curve, so they were
+       3 to 4 times too bright indoors. Measure only with mUserLux=-1.
+       Targets by lux: 0:3 %  1:6 %  5:9 %  15:14 %  40:22 %  100:33 %  250:50 %  600:70 %  1500:100 %
+       Chosen points: 2.2 to 3.5 lux gives 8 to 15.6 % (stock reached 100 % at 255 lux). -->
+  <integer-array name="config_autoBrightnessLevels">
+    <item>1</item><item>5</item><item>15</item><item>40</item><item>100</item><item>250</item><item>600</item><item>1500</item>
+  </integer-array>
+  <integer-array name="config_autoBrightnessLcdBacklightValues">
+    <item>9</item><item>16</item><item>24</item><item>37</item><item>57</item><item>85</item><item>128</item><item>179</item><item>255</item>
+  </integer-array>
+  <integer name="config_screenBrightnessDoze">17</integer>
+  <!-- Touch haptics: the motor is a plain on/off vibrator (QTI HAL in LED mode), so Android
+       plays these fallback pulses. Stock 20 ms (click) and 30 ms (long press) cannot be felt;
+       40 ms is the shortest pulse felt in testing (30 ms was not felt). -->
+  <integer-array name="config_virtualKeyVibePattern"><item>0</item><item>40</item></integer-array>
+  <integer-array name="config_longPressVibePattern"><item>0</item><item>60</item></integer-array>
+  <!-- v1.3: colour modes = crDroid's four plus Alldocube's QDCM render intent 260 "880warm"
+       (vendor/etc/display/qdcm_calib_data_BOE_..._U880_....json), added for reading. -->
+  <integer-array name="config_availableColorModes">
+    <item>0</item><item>1</item><item>2</item><item>3</item><item>260</item>
+  </integer-array>
+</resources>

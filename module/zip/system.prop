@@ -1,0 +1,8 @@
+# Stock vendor says dsds (two SIM slots). With it a GSI shows two empty SIM slots.
+persist.radio.multisim.config=ssss
+# Stock product/etc/build.prop says tablet; the GSI says device. Apps such as One UI Home read it to pick a tablet layout.
+ro.build.characteristics=tablet
+# Stock product/etc/build.prop turns on remote key provisioning; the GSI leaves it off ("RKP is disabled. System configured with no default URL"),
+# so KeyMint cannot make attested keys (SECURE_HW_COMMUNICATION_FAILED) and Play Integrity checks such as X's fail.
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com

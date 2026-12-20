@@ -1,0 +1,3 @@
+# Novatek touch driver sends key 744 on a double tap. Stock maps it in its own framework;
+# a GSI needs it as WAKEUP.
+key 744   WAKEUP

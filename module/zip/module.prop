@@ -1,0 +1,6 @@
+id=iplay70_stock
+name=iPlay 70 mini Ultra: stock behaviour on GSI
+version=1.5
+versionCode=6
+author=avtak
+description=Makes a GSI behave like the stock U880 firmware: Wi-Fi-only (no SIM, no telephony, no heat from com.android.phone), double-tap to wake, auto-brightness (dimmer indoor curve, full in daylight), tablet layout for apps, stock remote key provisioning settings, Alldocube warm colour mode, touch haptics a vibrator can feel. Values copied from stock V3.0L.3.
