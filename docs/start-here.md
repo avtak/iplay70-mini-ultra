@@ -23,7 +23,9 @@ Do **not** use this guide on:
 - The **Global** iPlay 70 mini Ultra (U880) on firmware `U880_B14_V3.0L.3_20250820`
 - A Linux computer with about 40 GB free, and a USB data cable
 - More than 60 % battery
-- The files listed in [linux-guide.md](linux-guide.md#required-files-not-hosted-here)
+- The files listed in [linux-guide.md](linux-guide.md#required-files-not-hosted-here) and the tools in [tools.md](tools.md)
+
+Also helpful before you start: [what-we-faced.md](what-we-faced.md) (problems we hit and what we got wrong) and [AGENTS.md](../AGENTS.md) (rules if you use an AI agent to help).
 
 ## The order
 

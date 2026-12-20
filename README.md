@@ -1,6 +1,6 @@
 # Alldocube iPlay 70 mini Ultra (U880): Linux Guide, KeyMint Fix, and Magisk Module
 
-Notes, Linux-only flashing instructions, hardware KeyMint RKP repair steps, and the `iplay70_stock` v1.5 Magisk module for the **Global Wi-Fi-only Alldocube iPlay 70 mini Ultra (U880)** (Qualcomm SM7675 / Snapdragon 7+ Gen 3, kernel 6.1.138, 12 GB RAM, 256 GB UFS).
+Notes, a Linux-only guide, a hardware KeyMint RKP fix, and the `iplay70_stock` v1.5 Magisk module for the **Global Wi-Fi-only Alldocube iPlay 70 mini Ultra (U880)** (Qualcomm SM7675 / Snapdragon 7+ Gen 3, kernel 6.1.138, 12 GB RAM, 256 GB UFS).
 
 > **Warning:** **Never lock the bootloader while a GSI, modified `vbmeta`, or Magisk root is installed.** The tablet will refuse to boot. Only relock on 100 % stock firmware.
 
@@ -58,21 +58,24 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 ## Contents
 
-- **[docs/start-here.md](docs/start-here.md)** — read this first: who should not do this, the order of the steps, checksums, and limits.
-- **[docs/going-back.md](docs/going-back.md)** — how to undo each step, back to stock, locking again, and what to do when something breaks.
-- [docs/linux-guide.md](docs/linux-guide.md) — Linux-only guide: stock checks, EDL backup, ABL flash, unlock, DSU, crDroid 12.12 GSI, Magisk 31.1, relock, and rescue.
-- [docs/keymint-rkp.md](docs/keymint-rkp.md) — Hardware KeyMint RKP fix: cause, pre-checks, `persist` backup, command, verification, and limits.
-- [module/README.md](module/README.md) — `iplay70_stock` v1.5 Magisk module source, feature breakdown, comparison with `texhno04`'s v1.16 module, and build steps.
-- [dts/README.md](dts/README.md) — build the stock DTS sound module from your own copy of the app.
+- **[docs/start-here.md](docs/start-here.md)**: read this first. Who should not do this, step order, checksums, and limits.
+- **[docs/going-back.md](docs/going-back.md)**: how to undo each step, return to stock, lock again, and handle problems.
+- [docs/tools.md](docs/tools.md): Linux tools (tested on Fedora), Windows tools (not tested by us), and optional `scrcpy`.
+- [docs/what-we-faced.md](docs/what-we-faced.md): every problem we hit, what we got wrong, and honest notes after a month of daily use.
+- [docs/linux-guide.md](docs/linux-guide.md): Linux-only steps for stock checks, EDL backup, ABL flash, unlock, DSU, crDroid 12.12 GSI, Magisk 31.1, relock, and rescue.
+- [docs/keymint-rkp.md](docs/keymint-rkp.md): hardware KeyMint RKP fix (cause, pre-checks, `persist` backup, command, checks, and limits).
+- [module/README.md](module/README.md): `iplay70_stock` v1.5 Magisk module source, comparison with `texhno04`'s v1.16 module, and build steps.
+- [dts/README.md](dts/README.md): build the stock DTS sound module from your own copy of the app.
+- [AGENTS.md](AGENTS.md): short rules for AI agents helping with this tablet (`CLAUDE.md` loads it).
 - **Release zip:** see the GitHub Releases page for `iplay70-stock-v1.5.zip` and its SHA-256 checksum. (The public zip does not turn Wireless debugging on at boot. This exact zip was installed and checked on the tablet on 20.12.2026.)
 
 ## Credits
 
-- **texhno04** — original U880 unlock/root/GSI guide and tweak module v1.16 ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/))
-- **Doze-off** — crDroid 12.12 GSI ([Doze-off/crdroid_gsi_treble](https://github.com/Doze-off/crdroid_gsi_treble))
-- **tongyuantongyu** — Qualcomm unlocked-TEE / `KmInstallKeybox ... rkp` method ([XDA thread 4773867](https://xdaforums.com/t/fixing-tee-for-unlocked-devices-and-the-story-behind-play-integrity-being-broken-on-stock-rom.4773867/))
-- **bkerler/edl** — Linux EDL tool ([bkerler/edl](https://github.com/bkerler/edl))
-- **topjohnwu/Magisk** — root and module framework ([topjohnwu/Magisk](https://github.com/topjohnwu/Magisk))
+- **texhno04**: original U880 unlock/root/GSI guide and tweak module v1.16 ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/))
+- **Doze-off**: crDroid 12.12 GSI ([Doze-off/crdroid_gsi_treble](https://github.com/Doze-off/crdroid_gsi_treble))
+- **tongyuantongyu**: Qualcomm unlocked-TEE / `KmInstallKeybox ... rkp` method ([XDA thread 4773867](https://xdaforums.com/t/fixing-tee-for-unlocked-devices-and-the-story-behind-play-integrity-being-broken-on-stock-rom.4773867/))
+- **bkerler/edl**: Linux EDL tool ([bkerler/edl](https://github.com/bkerler/edl))
+- **topjohnwu/Magisk**: root and module framework ([topjohnwu/Magisk](https://github.com/topjohnwu/Magisk))
 
 ## AI disclosure
 

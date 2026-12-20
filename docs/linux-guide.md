@@ -40,7 +40,7 @@ Download firmware and ABL files from [XDA thread 4754469](https://xdaforums.com/
 
 ## 2. Linux tools and udev rule
 
-Install `adb`, `fastboot`, `xz`, `gzip`, `python3`, and set up `bkerler/edl` in a Python virtual environment (tested at commit `1cda1a6`):
+Install `adb`, `fastboot`, `xz`, `gzip`, `python3`, and set up `bkerler/edl` in a Python virtual environment (tested at commit `1cda1a6`). Full package table: [tools.md](tools.md).
 
 ```bash
 git clone https://github.com/bkerler/edl.git
@@ -209,4 +209,4 @@ EDL runs from the chip's boot ROM even when Android cannot boot and even with a 
 
 - **What was actually tested on Linux:** only the full read-only EDL backup (`edl rl --skip=super,userdata`) and **one** EDL write (the Chinese `abl.elf` to `abl_a` on LUN 4, with readback verification).
 - **Not tested on Linux:** writing back the original Global `abl_a.bin`, `init_boot_a.bin`, or `vbmeta_a.bin` over EDL, and flashing the full stock firmware (`super` and other partitions) over Linux EDL.
-- **Full stock system restore:** the EDL backup skips `super`, so it cannot restore the stock Android system by itself. Keep the full stock `V3.0L.3` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/) See [going-back.md](going-back.md#back-to-the-stock-system) for what that package writes.
+- **Full stock system restore:** the EDL backup skips `super`, so it cannot restore the stock Android system by itself. Keep the full stock `V3.0L.3` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/). See [going-back.md](going-back.md#back-to-the-stock-system) for what that package writes.
