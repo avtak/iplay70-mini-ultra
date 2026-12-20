@@ -12,6 +12,8 @@ New here? Read [start-here.md](start-here.md) first, and [going-back.md](going-b
 
 ## Required files (not hosted here)
 
+**Links for every file: [downloads.md](downloads.md).**
+
 Download firmware and ABL files from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/). These are community uploads, not official Alldocube downloads. Compare them with [our checksums](start-here.md#checksums-of-the-files-we-used).
 
 - Stock firmware `U880_B14_V3.0L.3_20250820` (source of `prog_firehose_ddr.elf`, `init_boot.img`, `vbmeta.img`, `vbmeta_system.img`, and rescue images)

@@ -60,6 +60,7 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 - **[docs/start-here.md](docs/start-here.md)**: read this first. Who should not do this, step order, checksums, and limits.
 - **[docs/going-back.md](docs/going-back.md)**: how to undo each step, return to stock, lock again, and handle problems.
+- **[docs/downloads.md](docs/downloads.md)**: every file you need, where to get it, and which version to take.
 - [docs/tools.md](docs/tools.md): Linux tools (tested on Fedora), Windows tools (not tested by us), and optional `scrcpy`.
 - [docs/what-we-faced.md](docs/what-we-faced.md): every problem we hit, what we got wrong, and honest notes after a month of daily use.
 - [docs/linux-guide.md](docs/linux-guide.md): Linux-only steps for stock checks, EDL backup, ABL flash, unlock, DSU, crDroid 12.12 GSI, Magisk 31.1, relock, and rescue.
