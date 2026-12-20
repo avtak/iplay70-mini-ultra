@@ -89,6 +89,8 @@ Save checksums and exit EDL:
 
 Verify your dumped `abl_a.bin`, `init_boot_a.bin`, and `vbmeta_a.bin` match the stock firmware files. Store `./edl-dump/` offline and **never share it** (`persist`, `devinfo`, and factory partitions belong only to your unit).
 
+> **Important:** Because this backup skips `super` (and `userdata`), **it cannot restore the stock Android system by itself.** You also need the full stock `U880_B14_V3.0L.3_20250820` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/).
+
 ## 4. Flash the Chinese ABL (`abl_a`, LUN 4)
 
 The Global ABL rejects `fastboot flashing unlock`. The tested method writes the Chinese model's `abl.elf` from `U880_root.zip` (from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/)) to `abl_a` on LUN 4. Confirm your active slot is `_a` first.
@@ -182,24 +184,27 @@ If you uninstall unused apps for user 0, **never remove `com.android.devicelockc
 
 ## 9. Relock and rescue
 
-### Relocking (tested on 100 % stock `V3.0L.3`)
+### Relocking (tested only from stock `V3.0L.3`, before crDroid)
 
 - **Never run `fastboot flashing lock` with a GSI, modified `vbmeta`, or Magisk root installed.**
-- Relocking was tested and worked when every partition was 100 % stock `V3.0L.3` except the Chinese `abl_a`:
+- Relocking was tested **only from stock `V3.0L.3` before crDroid was flashed**: every partition except the Chinese `abl_a` was still stock (the system was still stock, not returned from crDroid):
   ```bash
   adb reboot bootloader
   fastboot flashing lock
   ```
   The tablet wiped userdata, booted green and locked (`ro.boot.flash.locked=1`, `verifiedbootstate=green`), and **Widevine L1 returned**.
-- To return completely to factory state, also restore your backed-up original Global `abl_a.bin` over EDL:
+- **Returning from crDroid to stock and then relocking was not tested.**
+- Optional (untested): to return completely to factory state, write back your original Global `abl_a.bin` over EDL:
   ```bash
   ./edl-venv/bin/edl w abl_a ./edl-dump/partitions/lun4/abl_a.bin --memory=ufs --lun=4 --loader=prog_firehose_ddr.elf
   ./edl-venv/bin/edl reset --loader=prog_firehose_ddr.elf
   ```
+  Writing back the original `abl_a.bin` over EDL was **not tested**.
 
 ### Rescue over EDL
 
 EDL runs from the chip's boot ROM even when Android cannot boot and even with a locked bootloader.
 
-- **Single-partition restore (tested on Linux):** write back a backed-up image (for example `init_boot_a.bin`, `vbmeta_a.bin`, or `abl_a.bin`) with `edl w <partition> <file> --memory=ufs --lun=<N> --loader=prog_firehose_ddr.elf`. Check LUN numbers in your saved `printgpt.txt`.
-- **Full stock multi-partition XML flash from Linux:** **not tested here.** Only full read-only EDL backup and single-partition writes were tested from Linux. For full stock flashing scripts, consult [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/).
+- **What was actually tested on Linux:** only the full read-only EDL backup (`edl rl --skip=super,userdata`) and **one** EDL write (the Chinese `abl.elf` to `abl_a` on LUN 4, with readback verification).
+- **Not tested on Linux:** writing back the original Global `abl_a.bin`, `init_boot_a.bin`, or `vbmeta_a.bin` over EDL, and flashing the full stock firmware (`super` and other partitions) over Linux EDL.
+- **Full stock system restore:** the EDL backup skips `super`, so it cannot restore the stock Android system by itself. Keep the full stock `V3.0L.3` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/) and consult that thread for full stock flashing scripts.

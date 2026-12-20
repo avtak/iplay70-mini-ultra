@@ -9,7 +9,11 @@ if [ -z "${BUILD_TOOLS:-}" ]; then
   BUILD_TOOLS="$(find "$ANDROID_SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
 fi
 if [ -z "${ANDROID_JAR:-}" ]; then
-  ANDROID_JAR="$(find "$ANDROID_SDK_ROOT/platforms" -mindepth 2 -maxdepth 2 -name android.jar 2>/dev/null | sort -V | tail -n 1 || true)"
+  if [ -f "$ANDROID_SDK_ROOT/platforms/android-36/android.jar" ]; then
+    ANDROID_JAR="$ANDROID_SDK_ROOT/platforms/android-36/android.jar"
+  else
+    ANDROID_JAR="$(find "$ANDROID_SDK_ROOT/platforms" -mindepth 2 -maxdepth 2 -name android.jar 2>/dev/null | sort -V | tail -n 1 || true)"
+  fi
 fi
 
 if [ -z "$BUILD_TOOLS" ] || [ ! -x "$BUILD_TOOLS/aapt2" ]; then
@@ -36,6 +40,9 @@ fi
 
 OUT_DIR="${OUT_DIR:-$M/dist}"
 mkdir -p "$OUT_DIR" "$M/zip/system/product/overlay"
+
+echo "Using BUILD_TOOLS: $BUILD_TOOLS"
+echo "Using ANDROID_JAR: $ANDROID_JAR"
 
 O="$(mktemp -d)"
 trap 'rm -rf "$O"' EXIT

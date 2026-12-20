@@ -29,16 +29,23 @@ Run these over `adb shell` (with root where needed) before touching anything:
 adb shell getprop ro.product.vendor.device
 adb shell getprop remote_provisioning.enable_rkpd
 adb shell getprop remote_provisioning.hostname
-adb shell ls -l /vendor/bin/KmInstallKeybox /vendor/lib64/libqtikeymaster4.so /vendor/lib64/libqtikeymint.so
+adb shell "su -c 'ls -l /vendor/bin/KmInstallKeybox /vendor/lib64/libqtikeymaster4.so /vendor/lib64/libqtikeymint.so'"
 adb shell 'getprop | grep -E "^\[ro\.product\.(brand|device|name|manufacturer|model)\]|^\[ro\.serialno\]"'
 ```
+
+> **Warning:** the last `getprop` command prints `ro.serialno` (your tablet's serial number). **Never post or share that output.**
 
 Confirm:
 
 - `ro.product.vendor.device` is `iPlay_70_mini_Ultra`.
 - Both `remote_provisioning.*` properties match stock (install `iplay70_stock` v1.5 and reboot if not).
-- The `ro.product.*` values match the stock tablet values (not overwritten by a GSI spoofing prop).
-- `/vendor/bin/KmInstallKeybox` exists (SHA-256 on the tested `V3.0L.3` unit started with `46251e9b` and ended with `83bff2`, size 94264 bytes).
+- The `ro.product.*` values match the stock firmware values (read from `U880_B14_V3.0L.3_20250820` `odm.img`, `product.img`, and `system_ext.img`; not overwritten by a GSI spoofing prop):
+  - `ro.product.brand`: `ALLDOCUBE`
+  - `ro.product.device`: `iPlay_70_mini_Ultra`
+  - `ro.product.name`: `iPlay_70_mini_Ultra`
+  - `ro.product.manufacturer`: `ALLDOCUBE`
+  - `ro.product.model`: `iPlay 70 mini Ultra`
+- `/vendor/bin/KmInstallKeybox` exists (without root, `ls -l` on these `/vendor` files fails with `Permission denied`). On the tested `V3.0L.3` unit, SHA-256 started with `46251e9b` and ended with `83bff2`, size 94264 bytes.
 
 Note: do **not** trust `strings` to check whether your `KmInstallKeybox` supports `rkp` mode. On `V3.0L.3`, the compiler inlined the `"rkp"` check as immediate integer bytes, so `strings` missed it.
 
@@ -84,7 +91,7 @@ Perform a **full reboot** afterwards (never a soft reboot).
 Run these checks after the tablet finishes booting:
 
 ```bash
-adb shell "cmd remote_provisioning csr default | wc -c; echo exit=\$?"
+adb shell "cmd remote_provisioning csr default > /data/local/tmp/csr.out 2>/dev/null; echo exit=\$?; wc -c < /data/local/tmp/csr.out; rm -f /data/local/tmp/csr.out"
 adb shell "su -c '/vendor/bin/rkp_factory_extraction_tool --self_test=true; echo exit=\$?'"
 adb shell "su -c 'cat /proc/bootconfig | grep verifiedbootstate'"
 adb shell "logcat -d | grep -iE 'RkpdRegistrationBinder|Key successfully assigned'"
@@ -108,8 +115,8 @@ Occasional `-28` (`abort_operation`) messages in `logcat` are harmless.
 
 ## What this does NOT fix
 
-- **Widevine stays L3** while unlocked (`widevine_L1_access_for_rooted_device = 0` in stock `devcfg`). Only relocking 100 % stock restores L1.
-- **Google Play certification still fails** while unlocked (`MEETS_BASIC_INTEGRITY` only, never `DEVICE` or `STRONG`). Apps that require Play certification or PairIP license checks (for example Cosmo / CodeSignal) remain blocked.
+- **Widevine stays L3** while unlocked (`WVCdm` logs `BootCertificateChain` error 4). Widevine L1 returned only when relocked on stock `V3.0L.3` (tested before crDroid was flashed; returning from crDroid to stock and then relocking was **not tested**).
+- **Google Play certification still fails** while unlocked. Play Integrity level was not measured (expected: basic at most; Device and Strong stay out of reach while unlocked). Apps that require Play certification or PairIP license checks (for example Cosmo / CodeSignal) remain blocked.
   - Play Store may show **"Lock bootloader to fix issue"**. **Never lock the bootloader with a GSI or root installed.**
 - **Not verified:** whether the `*_Alt` folder survives relocking to stock and unlocking again later.
 - **Not tested:** firmware `U880_B14_V3.0L.4_20260314` or newer.

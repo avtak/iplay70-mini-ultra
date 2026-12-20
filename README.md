@@ -28,10 +28,10 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 ## What works
 
-- Full read-only EDL partition backup from Linux (`bkerler/edl`)
+- Full read-only EDL partition backup from Linux (`bkerler/edl`); skips `super` and `userdata`, so the full stock firmware package is also needed to restore stock
 - Flashing the Chinese model's ABL (`abl_a`, LUN 4) from Linux and unlocking with `fastboot flashing unlock`
 - Testing GSIs without flashing via Android DSU
-- Relocking on 100 % stock `V3.0L.3` (even with the Chinese `abl_a` still present); Widevine L1 returned after relock
+- Relocking on stock `V3.0L.3` **before crDroid was flashed** (only `abl_a` was Chinese, system and all other partitions were still stock); Widevine L1 returned after that relock. Returning from crDroid to stock and then relocking was **not tested**
 - crDroid 12.12 GApps GSI (Android 16) with Magisk 31.1 on `init_boot_a`
 - 144 Hz display, Wi-Fi 6 on 5 GHz, all tested sensors (accelerometer/gyro QMI8658, magnetometer IST8306, light JSA1130), USB PD PPS charging (~19 W), standby drain (~1 to 2 % per night)
 - `iplay70_stock` v1.5 fixes: CPU heat from `com.android.phone`, Wi-Fi-only flags, double-tap to wake, dimmer indoor auto-brightness curve, **Warm (reading)** colour mode (intent 260), 40/60 ms touch haptics, tablet layout, stock RKP properties
@@ -39,8 +39,8 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 ## What does not work
 
-- **Widevine stays L3 while unlocked.** Streaming apps play in SD only. Widevine L1 returns only after relocking 100 % stock firmware.
-- **Google Play certification fails while unlocked.** KeyMint RKP gives `MEETS_BASIC_INTEGRITY` only (never `DEVICE` or `STRONG`). Some Play Store apps will refuse to install or run. Use the web version or a certified device for those apps.
+- **Widevine stays L3 while unlocked.** Streaming apps play in SD only. Widevine L1 returned when relocked on stock `V3.0L.3` (tested before crDroid was flashed; returning from crDroid to stock and then relocking was **not tested**).
+- **Google Play certification fails while unlocked.** Play Integrity level was not measured (expected: basic at most; Device and Strong stay out of reach while unlocked). Some Play Store apps will refuse to install or run. Use the web version or a certified device for those apps.
 - **No hardware HDR.** The BOE 144 Hz LCD is a 500-nit SDR panel with no HDR modes in its calibration file. Android 16 tone-maps HDR video in software during playback, but apps skip HDR streams because the display reports no HDR capabilities.
 - **No Miracast.**
 - **No palm or edge rejection setting.** The Novatek NT36523N driver exposes no palm/edge toggle (handled only inside touch firmware).
@@ -53,7 +53,7 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 - **Never use soft reboot** (for example inside LSPosed/Vector or similar tools). On this tablet, soft reboots triggered Android's rescue screen ("factory data reset" offered). Always perform a **full reboot**.
 - **Never remove `com.android.devicelockcontroller`** during debloating. Removing it causes `system_server` to crash in a boot loop on the next restart.
 - **KeyMint RKP repair writes to Qualcomm secure storage (RPMB).** RPMB writes may not be reversible. Back up `persist` first and never share that backup. See [docs/keymint-rkp.md](docs/keymint-rkp.md).
-- **EDL writes can brick the tablet.** Write only to the exact partition and LUN intended, verify checksums, and keep your full read-only EDL backup offline.
+- **EDL writes can brick the tablet.** Write only to the exact partition and LUN intended, verify checksums, and keep both your read-only EDL backup and the full stock firmware package offline (the EDL backup skips `super`).
 - **Firmware and ABL files come from community uploads**, not from Alldocube. This repo does not host them.
 
 ## Contents

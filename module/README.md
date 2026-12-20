@@ -64,7 +64,7 @@ keytool -genkeypair -storetype PKCS12 -keystore module/overlay-key.p12 \
 ./module/build.sh
 ```
 
-Environment overrides supported by `build.sh`: `ANDROID_SDK_ROOT`, `BUILD_TOOLS`, `ANDROID_JAR`, `KEYSTORE`, `KEYSTORE_PASS`, `OUT_DIR`.
+Environment overrides supported by `build.sh`: `ANDROID_SDK_ROOT`, `BUILD_TOOLS`, `ANDROID_JAR`, `KEYSTORE`, `KEYSTORE_PASS`, `OUT_DIR`. By default, `build.sh` links against `platforms/android-36/android.jar` (matching the tested v1.5 build), falling back to the newest installed `android.jar` only if `android-36` is absent.
 
 Output: `module/dist/iplay70-stock-v1.5.zip` and `module/dist/iplay70-stock-v1.5.zip.sha256`.
 
