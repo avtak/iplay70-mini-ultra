@@ -5,7 +5,7 @@ These are the real problems we hit between 19.11.2026 and 20.12.2026 on one **Al
 ## 1. `fastboot` 37 and `AVB_MAGIC`
 
 - **What happened:** Flashing `vbmeta` with Fedora's packaged `fastboot` 37.0.0 failed with `Failed to find AVB_MAGIC at offset: 0`.
-- **Why:** Newer `fastboot` (37.x) rejected the stock `vbmeta` image format when applying the disable flags.
+- **Why:** Not investigated. The older version worked with the same file.
 - **What fixed it:** Google **Platform Tools r34.0.4** (`fastboot` 34.0.4). Both `vbmeta` and `vbmeta_system` flashed cleanly on the first try. See [tools.md](tools.md).
 
 ## 2. Failed Magisk patch from `adb shell` (factory reset)
@@ -25,18 +25,18 @@ These are the real problems we hit between 19.11.2026 and 20.12.2026 on one **Al
 
 - **What happened:** On the first restart after a debloat session, the tablet looped on the boot animation.
 - **Why:** During debloating, we had removed `com.android.devicelockcontroller` for user 0. On boot, `DeviceLockService` throws when `android.app.action.DEVICE_LOCK_CONTROLLER_SERVICE` is missing, and `system_server` crashes.
-- **What fixed it:** We rescued it over USB `adb` with root (`/debug_ramdisk/su`), ran `stop`, converted `/data/system/users/0/package-restrictions.xml` (and `.reservecopy`) with `abx2xml`, removed the `inst="false" stopped="true" nl="true"` attributes for that package, converted back with `xml2abx`, replaced both files via `cp` and `mv` (direct overwrite fails because of `fs-verity`), restored `system:system`, `chmod 660`, and `restorecon`, then rebooted. (If you hit this and `adb` responds, see the simpler `pm install-existing` note in [going-back.md](going-back.md#when-something-breaks).)
+- **What fixed it:** We rescued it over USB `adb` with root (`/debug_ramdisk/su`), ran `stop`, converted `/data/system/users/0/package-restrictions.xml` (and `.reservecopy`) with `abx2xml`, removed the `inst="false" stopped="true" nl="true"` attributes for that package, converted back with `xml2abx`, replaced both files via `cp` and `mv` (direct overwrite fails because of `fs-verity`), restored `system:system`, `chmod 660`, and `restorecon`, then rebooted. (If the tablet is still running before the next restart, put the app back with `pm install-existing`; see [going-back.md](going-back.md#when-something-breaks).)
 - **What we got wrong:** We removed a system package during debloating and did not test a restart right after. We blamed our new Magisk module at first before reading the crash log.
 
 ## 5. Soft reboots and the rescue screen
 
-- **What happened:** Two soft reboots (triggered from Vector 2.2) ended in Android's rescue screen offering a factory data reset. An `init` child process aborted in `Service::RunService`.
-- **Why:** Soft reboot does not cleanly restart the vendor and GSI service stack on this tablet.
-- **What fixed it:** Choosing **Try again** (data survived both times) and always using a **full reboot** afterwards. Full reboots booted cleanly with all modules active.
+- **What happened:** Two soft reboots (triggered from Vector 2.2) were attempted. After the second one, the tablet ended in Android's rescue screen offering a factory data reset.
+- **Why:** We did not find the exact cause. An `init` child process aborted in `Service::RunService`.
+- **What fixed it:** Choosing **Try again** (data survived) and always using a **full reboot** afterwards. Full reboots booted cleanly with all modules active.
 
 ## 6. Auto-brightness stuck at minimum (one-shot mode)
 
-- **What happened:** After enabling auto-brightness with our overlay, the screen stayed dim near ~11 % even under a torch.
+- **What happened:** After enabling auto-brightness with our overlay, the screen stayed dim near ~11 %.
 - **Why:** The light sensor (`JSA1130`) worked fine (live readings ranged from 1 to 160 lux). The cause was crDroid's **one-shot auto brightness** setting. It sampled only once at screen-on while the sensor read 0 lux, then stopped updating.
 - **What fixed it:** Turning **one-shot auto brightness** off.
 
@@ -60,7 +60,7 @@ These are the real problems we hit between 19.11.2026 and 20.12.2026 on one **Al
 
 ### Good
 
-- **Stable daily driver:** no random reboots seen on stock or crDroid 12.12 (unlike some XDA reports).
+- **Stable daily driver:** no random reboots seen on crDroid 12.12. We used stock only for about a day, so we cannot judge it.
 - **Battery and charging:** standby drain measured at 1 to 2 % per night (2 % in 14 h, 1 % in 9 h); ~8 to 9 %/h in light screen-on use; ~18 %/h in a game; fuel gauge reads ~7648 to 7651 mAh full vs 7613 mAh design; USB PD PPS charges at ~19 W (8.6 V x 2.25 A).
 - **Connectivity:** Wi-Fi 6 on 5 GHz stayed strong (-50 to -57 dBm, 0 % ping loss in checks); Galaxy Buds2 Pro stayed in sync in a short test on Evolution X DSU.
 - **Display and ergonomics:** 144 Hz, double-tap to wake, **Warm (reading)** colour mode (intent 260), felt 40/60 ms touch haptics, and fixed v1.5 indoor auto-brightness.

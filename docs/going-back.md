@@ -62,7 +62,7 @@ On Linux, `bkerler/edl` has a `qfil` command for such packages. We did not test 
 | It does not start after you installed a module | With USB debugging already allowed, run `adb wait-for-device shell magisk --remove-modules` and restart the tablet. This is Magisk's documented way. We have not tested it here |
 | It does not start after root | Flash the stock `init_boot.img` to `init_boot_a` |
 | It gets hot and the battery drains on crDroid | Remove `com.android.phone` for user 0 ([Section 7](linux-guide.md#7-flash-crdroid-1212-gsi-fastbootd)), or install the module |
-| It restarts in a loop after you removed apps | Did you remove `com.android.devicelockcontroller`? It must stay. If adb answers: `adb shell pm install-existing com.android.devicelockcontroller` |
+| It restarts in a loop after you removed apps | Did you remove `com.android.devicelockcontroller`? It must stay. If the tablet still runs, put it back **before** the next restart with `adb shell pm install-existing com.android.devicelockcontroller`. Once the loop has started, `pm install-existing` needs `system_server` (which keeps crashing), so it probably does not work. For the repair that worked for us (USB `adb` and root needed), see [what-we-faced.md section 4](what-we-faced.md#4-boot-loop-after-removing-comandroiddevicelockcontroller) |
 | `Failed to find AVB_MAGIC` | Use fastboot from Platform Tools r34.0.4 |
 | It only starts to fastboot after the ABL step | On XDA, this was solved by flashing the full stock V3.0L.3 package first and then repeating the ABL step |
 | Black screen, or a loop every few seconds | Hold **Volume Up + Volume Down + Power** until the logo flashes and disappears, let go, and plug in the cable at once. In EDL, flash the full stock package |

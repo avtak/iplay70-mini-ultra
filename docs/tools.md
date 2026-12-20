@@ -44,16 +44,16 @@ sudo dnf install java-headless zip e2fsprogs
 
 | Tool | Source | Why owners use it on Windows |
 |---|---|---|
-| Google Platform Tools (`adb`, `fastboot`) | [Platform Tools](https://developer.android.com/tools/releases/platform-tools) (or [r34.0.4](https://developer.android.com/tools/releases/platform-tools) if newer `fastboot` hits `AVB_MAGIC`) | Unlock bootloader, flash GSI, flash `init_boot`. |
+| Google Platform Tools (`adb`, `fastboot`) | [Platform Tools](https://developer.android.com/tools/releases/platform-tools) (or [r34.0.4](https://dl.google.com/android/repository/platform-tools_r34.0.4-windows.zip) if newer `fastboot` hits `AVB_MAGIC`) | Unlock bootloader, flash GSI, flash `init_boot`. |
 | Google USB Driver | [Google USB Driver](https://developer.android.com/studio/run/win-usb) | Fastboot and adb driver on Windows. |
 | Qualcomm USB Driver | Bundled in `U880_root.zip` ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/)) | Makes the tablet appear as `Qualcomm HS-USB QDLoader 9008 (COMx)` in EDL mode. |
-| QFIL (QPST 2.7.496) | Bundled in `U880_root.zip` ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/)) | EDL flashing tool used by the firmware `.cmd` scripts. |
+| QFIL (QPST 2.7.496) | Bundled in `U880_root.zip` ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/)) | Separate EDL program used by the XDA guide for the ABL step and manual flashing. The firmware `.cmd` scripts do not use QFIL; they use `QSaharaServer.exe` and `fh_loader.exe`, which are inside the firmware package. |
 | 7-Zip | [7-zip.org](https://www.7-zip.org/) | Unpack the stock `.7z` firmware package. |
 
 Note: on Windows, unpack the firmware and ABL packages into folder paths with **no spaces**.
 
 ## Optional: `scrcpy`
 
-- **Source:** Fedora package `scrcpy`, upstream [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) (tested on Fedora over USB and Wi-Fi).
+- **Source:** Fedora package `scrcpy`, upstream [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) (tested on Fedora over USB).
 - **What it does:** Shows and controls the tablet screen on your computer.
 - **Limit:** It works **only while Android is running with USB debugging allowed**. It does **not** work in fastboot, fastbootd, recovery, or EDL mode.
