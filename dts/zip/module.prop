@@ -1,0 +1,6 @@
+id=iplay70_dts
+name=iPlay 70 mini Ultra: stock DTS audio
+version=1.0
+versionCode=1
+author=avtak
+description=Puts the stock DTS Audio Processing app back (system/app, as in firmware V3.0L.3). The DTS engine and Alldocube's speaker tuning are still in the vendor partition. Separate module so it can be switched off alone.

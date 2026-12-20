@@ -8,7 +8,7 @@ The installer checks `ro.product.vendor.device=iPlay_70_mini_Ultra` and `arm64`,
 
 In this public source and release zip, the lines in `zip/service.sh` that turned Wireless debugging (`adb_wifi_enabled`) on at every boot were removed for safety.
 
-The public v1.5 zip was rebuilt from this source and verified locally (shell syntax, XML parsing, overlay APK signatures, zip integrity, and string scan). It was **not** re-flashed on the tablet after that edit. The otherwise identical v1.5 build (with that line present) was tested on the tablet.
+The public v1.5 zip was installed on the tablet on 20.12.2026 (crDroid 12.12, Magisk 31.1) and checked after a full reboot: installed files match the release zip, `com.android.phone` is off, both gesture nodes are on, the brightness curve, colour modes and haptics are active, and the KeyMint CSR check still succeeds.
 
 ## What it does
 

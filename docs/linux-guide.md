@@ -8,9 +8,11 @@ This guide covers only the steps that actually worked from **Fedora Linux** (no 
 > - **Never use soft reboot** on this tablet (it triggered the Android rescue screen). Always use a full reboot.
 > - **Do not share your `persist` or EDL backup.** It contains device-specific calibration and hardware data.
 
+New here? Read [start-here.md](start-here.md) first, and [going-back.md](going-back.md) before you unlock.
+
 ## Required files (not hosted here)
 
-Download firmware and ABL files from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/). These are community uploads, not official Alldocube downloads.
+Download firmware and ABL files from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/). These are community uploads, not official Alldocube downloads. Compare them with [our checksums](start-here.md#checksums-of-the-files-we-used).
 
 - Stock firmware `U880_B14_V3.0L.3_20250820` (source of `prog_firehose_ddr.elf`, `init_boot.img`, `vbmeta.img`, `vbmeta_system.img`, and rescue images)
 - `U880_root.zip` (contains the Chinese model's `abl.elf`; its `rawprogram_unlock.xml` writes only `abl.elf` to `abl_a`, LUN 4)
@@ -207,4 +209,4 @@ EDL runs from the chip's boot ROM even when Android cannot boot and even with a 
 
 - **What was actually tested on Linux:** only the full read-only EDL backup (`edl rl --skip=super,userdata`) and **one** EDL write (the Chinese `abl.elf` to `abl_a` on LUN 4, with readback verification).
 - **Not tested on Linux:** writing back the original Global `abl_a.bin`, `init_boot_a.bin`, or `vbmeta_a.bin` over EDL, and flashing the full stock firmware (`super` and other partitions) over Linux EDL.
-- **Full stock system restore:** the EDL backup skips `super`, so it cannot restore the stock Android system by itself. Keep the full stock `V3.0L.3` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/) and consult that thread for full stock flashing scripts.
+- **Full stock system restore:** the EDL backup skips `super`, so it cannot restore the stock Android system by itself. Keep the full stock `V3.0L.3` firmware package from [XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/) See [going-back.md](going-back.md#back-to-the-stock-system) for what that package writes.

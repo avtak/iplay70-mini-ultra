@@ -10,3 +10,4 @@
 *.elf
 *.7z
 module/dist/
+dts/dist/

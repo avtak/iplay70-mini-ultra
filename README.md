@@ -44,7 +44,7 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 - **No hardware HDR.** The BOE 144 Hz LCD is a 500-nit SDR panel with no HDR modes in its calibration file. Android 16 tone-maps HDR video in software during playback, but apps skip HDR streams because the display reports no HDR capabilities.
 - **No Miracast.**
 - **No palm or edge rejection setting.** The Novatek NT36523N driver exposes no palm/edge toggle (handled only inside touch firmware).
-- **No proprietary DTS app included.** This repository does not distribute Alldocube's DTS app or firmware binaries.
+- **No DTS app included.** It belongs to DTS and Alldocube. [dts/](dts/README.md) has a script that builds the module from your own tablet's copy.
 - **No native Linux distribution daily-driver guide.** Only Android GSI work is covered here.
 
 ## Main risks
@@ -58,10 +58,13 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 ## Contents
 
+- **[docs/start-here.md](docs/start-here.md)** — read this first: who should not do this, the order of the steps, checksums, and limits.
+- **[docs/going-back.md](docs/going-back.md)** — how to undo each step, back to stock, locking again, and what to do when something breaks.
 - [docs/linux-guide.md](docs/linux-guide.md) — Linux-only guide: stock checks, EDL backup, ABL flash, unlock, DSU, crDroid 12.12 GSI, Magisk 31.1, relock, and rescue.
 - [docs/keymint-rkp.md](docs/keymint-rkp.md) — Hardware KeyMint RKP fix: cause, pre-checks, `persist` backup, command, verification, and limits.
 - [module/README.md](module/README.md) — `iplay70_stock` v1.5 Magisk module source, feature breakdown, comparison with `texhno04`'s v1.16 module, and build steps.
-- **Release zip:** see the GitHub Releases page for `iplay70-stock-v1.5.zip` and its SHA-256 checksum. (The public release zip removes the boot-time Wireless debugging command and was built and verified locally, not re-flashed on the tablet.)
+- [dts/README.md](dts/README.md) — build the stock DTS sound module from your own copy of the app.
+- **Release zip:** see the GitHub Releases page for `iplay70-stock-v1.5.zip` and its SHA-256 checksum. (The public zip does not turn Wireless debugging on at boot. This exact zip was installed and checked on the tablet on 20.12.2026.)
 
 ## Credits
 
@@ -73,7 +76,7 @@ This repository is **not** for you if you need Widevine L1 (HD Netflix / Prime V
 
 ## AI disclosure
 
-AI assistants helped research, disassemble/check local tooling behaviour, write documentation, and package this repository. Every procedure marked as tested was run and observed by the author on one tablet. Anything not re-run (such as the edited public v1.5 zip and firmware `V3.0L.4`) is explicitly marked untested.
+AI assistants helped research, disassemble/check local tooling behaviour, write documentation, and package this repository. Every procedure marked as tested was run and observed by the author on one tablet. Anything we did not run (such as firmware `V3.0L.4` and the way back from crDroid to stock) is marked as not tested.
 
 ## Licence
 
