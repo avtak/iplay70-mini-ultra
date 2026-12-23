@@ -20,7 +20,7 @@ Download firmware and ABL files from [XDA thread 4754469](https://xdaforums.com/
 - `U880_root.zip` (contains the Chinese model's `abl.elf`; its `rawprogram_unlock.xml` writes only `abl.elf` to `abl_a`, LUN 4)
 - crDroid 12.12 GApps GSI (`Doze-off/crdroid_gsi_treble` releases on GitHub)
 - Magisk 31.1 APK (`topjohnwu/Magisk` releases on GitHub)
-- `iplay70-stock-v1.5.zip` (this repository's GitHub Releases page)
+- `iplay70-stock-v1.6.zip` (this repository's GitHub Releases page)
 - Google Android SDK **Platform Tools r34.0.4 for Linux** (`dl.google.com`)
 
 ## 1. Before you start (stock checks)
@@ -177,7 +177,7 @@ adb reboot fastboot
    "$FASTBOOT_R34" flash init_boot_a magisk_patched-31100.img
    "$FASTBOOT_R34" reboot
    ```
-5. Install `iplay70-stock-v1.5.zip` in Magisk > **Modules** > **Install from storage**, then perform a **full reboot**.
+5. Install `iplay70-stock-v1.6.zip` in Magisk > **Modules** > **Install from storage**, then perform a **full reboot**.
    - Grant **Shell** in Magisk > Superuser yourself only if you need root over `adb shell`.
    - Details on every fix in the module: [module/README.md](../module/README.md).
 6. **Hardware KeyMint attestation:** if apps such as X fail to sign in or Battery Guru reports `TEE is broken`, read [docs/keymint-rkp.md](keymint-rkp.md).

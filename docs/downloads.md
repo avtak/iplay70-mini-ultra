@@ -12,7 +12,7 @@ Every file this guide uses, and where to get it. Links were checked on 20.12.202
 | Chinese bootloader file: `U880_root.zip` (76.6 MB) | Attachment of [XDA post #1](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/post-90234311) | Needs a free XDA account. Contains `abl.elf` and the Windows tools. |
 | **crDroid 12.12** (Android 16): `crDroid-12.12-GSI_treble_arm64-ab-GAPPS-20260922.img.xz` | [Doze-off release 2026-09-22](https://github.com/Doze-off/crdroid_gsi_treble/releases/tag/2026-09-22) | Take this release. The newest one on that page is Android 17, which we did not test. We used GAPPS, not VANILLA or MICROG. |
 | **Magisk 31.1**: `Magisk-v31.1.apk` | [Magisk v31.1 release](https://github.com/topjohnwu/Magisk/releases/tag/v31.1) | Not `app-debug.apk`. |
-| Module: `iplay70-stock-v1.5.zip` | [Our v1.5 release](https://github.com/avtak/iplay70-mini-ultra/releases/tag/v1.5) | Optional. |
+| Module: `iplay70-stock-v1.6.zip` | [Our v1.6 release](https://github.com/avtak/iplay70-mini-ultra/releases/tag/v1.6) | Optional. |
 | DTS sound | [dts/README.md](../dts/README.md) | Optional. You build it from your own copy of the app. |
 
 **You do not need a Chinese system.** Only the small bootloader file comes from the Chinese model.

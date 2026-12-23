@@ -38,7 +38,7 @@ adb shell 'getprop | grep -E "^\[ro\.product\.(brand|device|name|manufacturer|mo
 Confirm:
 
 - `ro.product.vendor.device` is `iPlay_70_mini_Ultra`.
-- Both `remote_provisioning.*` properties match stock (install `iplay70_stock` v1.5 and reboot if not).
+- Both `remote_provisioning.*` properties match stock (install `iplay70_stock` v1.6 and reboot if not).
 - The `ro.product.*` values match the stock firmware values (read from `U880_B14_V3.0L.3_20250820` `odm.img`, `product.img`, and `system_ext.img`; not overwritten by a GSI spoofing prop):
   - `ro.product.brand`: `ALLDOCUBE`
   - `ro.product.device`: `iPlay_70_mini_Ultra`

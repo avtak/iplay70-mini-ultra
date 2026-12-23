@@ -9,6 +9,14 @@ log "start $(grep '^version=' "$MODDIR/module.prop" | cut -d= -f2)"
 until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done
 sleep 5
 
+# Wi-Fi crash: stock /system/etc/init/hw/init.rc sets this property at every boot; a GSI brings its own
+# init.rc, so it is lost and a crash of the Wi-Fi firmware restarts the whole tablet. With it, only the
+# crashed part restarts. It does not stop the crash itself, which also happens on stock.
+# Method from texhno04's tweak module v1.16; confirmed by an owner with the crash (XDA 4754469, #210).
+[ "$(getprop persist.vendor.ssr.restart_level)" = ALL_ENABLE ] || setprop persist.vendor.ssr.restart_level ALL_ENABLE
+for r in /sys/class/remoteproc/remoteproc*/recovery; do [ -w "$r" ] && echo enabled > "$r"; done
+log "ssr: $(for r in /sys/class/remoteproc/remoteproc*; do printf '%s=%s ' "$(cat "$r/name")" "$(cat "$r/recovery")"; done)"
+
 # Double-tap to wake: stock vendor init makes these nodes writable; stock framework wrote them.
 NODES=""
 for n in /sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a90000.i2c/i2c-5/5-0062/gesture_function \

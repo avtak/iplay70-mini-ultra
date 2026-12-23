@@ -74,5 +74,5 @@ These prove that you have the same files as the tested tablet. They do **not** p
 - **Updates are manual.** The GSI has no updater. We have not tested updating crDroid in place. Expect a new Android version to need a wipe.
 - **Android 17 (crDroid 13) is not tested** here.
 - **Bluetooth:** crDroid does not include Qualcomm's stock Bluetooth stack with its aptX apps. Galaxy Buds2 Pro stayed in sync in a short test of another GSI.
-- **Random restarts:** some owners on XDA report them, on stock and on crDroid. We did not see them on our tablet.
+- **Wi-Fi drops:** on some tablets the Wi-Fi firmware crashes, for example when you fast-forward a video. Without the module this restarts the whole tablet. With it, Wi-Fi only drops for a moment. See [going-back.md](going-back.md#wi-fi-crashes). We did not see this on our tablet.
 - **Apps that demand a certified device** stay blocked, even after the KeyMint fix.

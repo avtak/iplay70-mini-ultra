@@ -56,6 +56,13 @@ These are the real problems we hit between 19.11.2026 and 20.12.2026 on one **Al
   2. When [XDA thread 4773867](https://xdaforums.com/t/fixing-tee-for-unlocked-devices-and-the-story-behind-play-integrity-being-broken-on-stock-rom.4773867/) described running `KmInstallKeybox ... rkp`, we ran `strings` on the tablet's `/vendor/bin/KmInstallKeybox`. No `"rkp"` string appeared, so we gave a wrong **"do not try it"** verdict. The compiler had inlined the `"rkp"` check as immediate bytes (`movz w11, #0x6b72` = `"rk"` at `0x100f8`, then `"p"`). Disassembly proved `rkp` mode existed all along. A missing string does not prove a missing option.
 - **What fixed it:** One root run of stock `/vendor/bin/KmInstallKeybox dummy dummy true rkp` (see [keymint-rkp.md](keymint-rkp.md)). On this Wi-Fi-only tablet, QMI timed out cleanly, the tool read the 6 stock properties, created `*_Alt` with the 11 SFS files, and left the locked factory folder untouched. After a full reboot, `csr` returned exit `0` (2057 bytes), Google RKP keys were assigned, 7 attested keygens succeeded (1 early-boot `-49`), X signed in and survived restarts, and Battery Guru showed no TEE error.
 
+## 9. The Wi-Fi crash setting we left out
+
+- **What happened:** An owner on XDA installed crDroid 12.12 with our module v1.5, and the tablet still restarted when Wi-Fi crashed.
+- **Why:** Stock sets `persist.vendor.ssr.restart_level=ALL_ENABLE` in `/system/etc/init/hw/init.rc`. A GSI brings its own `init.rc`, so the setting is lost.
+- **What fixed it:** Setting it again, as texhno04's module already did. The owner confirmed that the restarts stopped. Module v1.6 includes it. Wi-Fi still drops for a moment, as on stock.
+- **What we got wrong:** We compared our module with the stock `build.prop` files only, not with the init files. We then wrote that stock does not set it.
+
 ## After a month of daily use (19.11.2026 to 20.12.2026)
 
 ### Good

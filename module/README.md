@@ -1,4 +1,4 @@
-# iplay70_stock (v1.5)
+# iplay70_stock (v1.6)
 
 Magisk module that restores stock U880 behaviour on an Android 16 GSI (tested with crDroid 12.12 GApps and Magisk 31.1 on stock vendor `U880_B14_V3.0L.3_20250820`).
 
@@ -8,6 +8,8 @@ The installer checks `ro.product.vendor.device=iPlay_70_mini_Ultra` and `arm64`,
 
 In this public source and release zip, the lines in `zip/service.sh` that turned Wireless debugging (`adb_wifi_enabled`) on at every boot were removed for safety.
 
+**v1.6** adds one thing to v1.5: the Wi-Fi crash recovery. Our own v1.6 (the same code plus the Wireless debugging line) was installed and checked on the tablet on 23.12.2026. The public v1.6 zip itself was checked on the computer only.
+
 The public v1.5 zip was installed on the tablet on 20.12.2026 (crDroid 12.12, Magisk 31.1) and checked after a full reboot: installed files match the release zip, `com.android.phone` is off, both gesture nodes are on, the brightness curve, colour modes and haptics are active, and the KeyMint CSR check still succeeds.
 
 ## What it does
@@ -15,6 +17,7 @@ The public v1.5 zip was installed on the tablet on 20.12.2026 (crDroid 12.12, Ma
 | Part | File | Purpose |
 |---|---|---|
 | CPU heat fix | `zip/service.sh` | Runs `pm uninstall --user 0 com.android.phone` during the first 5 minutes after boot (every 15 s) so it cannot spin at ~150 % CPU looking for a missing modem. |
+| Wi-Fi crash recovery | `zip/service.sh` | Sets `persist.vendor.ssr.restart_level=ALL_ENABLE`. If the Wi-Fi firmware crashes, only Wi-Fi restarts, not the whole tablet. Stock sets this in its own `init.rc`, which a GSI replaces. It does **not** stop the crash itself. |
 | Wi-Fi-only features | `zip/system/vendor/etc/permissions/iplay70-wifi-only.xml` | Declares all 13 `android.hardware.telephony*` features unavailable, matching stock U880. |
 | Single-slot prop | `zip/system.prop` | `persist.radio.multisim.config=ssss` (vendor reports `dsds`, which makes GSIs show two empty SIM slots). |
 | Hide SIM rows | `overlay-settings/res/values/config.xml` | Sets `config_show_sim_info=false` to hide SIM status / IMEI rows in About tablet. |
@@ -33,7 +36,7 @@ Log output on the tablet: `/data/adb/iplay70_stock.log`.
 
 Credits to **texhno04** ([XDA thread 4754469](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/)) for the original GSI tweak module and research. This module was built from stock `U880_B14_V3.0L.3_20250820` values after comparing v1.16 against stock:
 
-| v1.16 part | Status in `iplay70_stock` v1.5 |
+| v1.16 part | Status in `iplay70_stock` v1.6 |
 |---|---|
 | Remove `com.android.phone` at boot | Kept (needed for heat fix). |
 | `persist.radio.multisim.config=ssss`, unavailable telephony features, `config_show_sim_info=false` | Kept (matches stock Wi-Fi-only layout). |
@@ -42,7 +45,7 @@ Credits to **texhno04** ([XDA thread 4754469](https://xdaforums.com/t/guide-root
 | `ro.radio.noril=yes` | Dropped (already `yes` on the GSI for `apq`). |
 | `persist.sys.phh.low_gamma_brightness=true` | Dropped (controlled in Treble Settings). |
 | `debug.sf.latch_unsignaled=1` | Dropped (Treble setting overrides it). |
-| Subsystem restart (`ALL_ENABLE`) | Dropped (not set on stock; add only if Wi-Fi crash reboots appear). |
+| Subsystem restart (`ALL_ENABLE`) | Kept since v1.6. We first left it out and wrote that stock does not set it. That was wrong: stock sets it in `/system/etc/init/hw/init.rc`. |
 | v1.16 auto-brightness overlay (priority 699) | Replaced with priority 900 linear curve tuned for dim indoor use and daylight. |
 | `config_screenBrightnessDoze=17` | Kept (matches stock). |
 
@@ -66,11 +69,11 @@ keytool -genkeypair -storetype PKCS12 -keystore module/overlay-key.p12 \
 
 Environment overrides supported by `build.sh`: `ANDROID_SDK_ROOT`, `BUILD_TOOLS`, `ANDROID_JAR`, `KEYSTORE`, `KEYSTORE_PASS`, `OUT_DIR`. By default, `build.sh` links against `platforms/android-36/android.jar` (matching the tested v1.5 build), falling back to the newest installed `android.jar` only if `android-36` is absent.
 
-Output: `module/dist/iplay70-stock-v1.5.zip` and `module/dist/iplay70-stock-v1.5.zip.sha256`.
+Output: `module/dist/iplay70-stock-v1.6.zip` and `module/dist/iplay70-stock-v1.6.zip.sha256`.
 
 ## Install
 
-1. Download `iplay70-stock-v1.5.zip` from GitHub Releases (or build it above) and verify its SHA-256.
+1. Download `iplay70-stock-v1.6.zip` from GitHub Releases (or build it above) and verify its SHA-256.
 2. Open Magisk > **Modules** > **Install from storage** and select the zip.
 3. Do a **full reboot** (never a soft reboot on this tablet).
 

@@ -61,6 +61,7 @@ On Linux, `bkerler/edl` has a `qfil` command for such packages. We did not test 
 | "Can't load Android system. Your data may be corrupt" | Choose **Try again**. After a soft reboot this was enough for us. After a badly patched `init_boot` it was not: we had to flash the stock `init_boot` **and** do a factory reset |
 | It does not start after you installed a module | With USB debugging already allowed, run `adb wait-for-device shell magisk --remove-modules` and restart the tablet. This is Magisk's documented way. We have not tested it here |
 | It does not start after root | Flash the stock `init_boot.img` to `init_boot_a` |
+| It restarts by itself, often while you watch videos | Probably a Wi-Fi crash. See [Wi-Fi crashes](#wi-fi-crashes) |
 | It gets hot and the battery drains on crDroid | Remove `com.android.phone` for user 0 ([Section 7](linux-guide.md#7-flash-crdroid-1212-gsi-fastbootd)), or install the module |
 | It restarts in a loop after you removed apps | Did you remove `com.android.devicelockcontroller`? It must stay. If the tablet still runs, put it back **before** the next restart with `adb shell pm install-existing com.android.devicelockcontroller`. Once the loop has started, `pm install-existing` needs `system_server` (which keeps crashing), so it probably does not work. For the repair that worked for us (USB `adb` and root needed), see [what-we-faced.md section 4](what-we-faced.md#4-boot-loop-after-removing-comandroiddevicelockcontroller) |
 | `Failed to find AVB_MAGIC` | Use fastboot from Platform Tools r34.0.4 |
@@ -70,3 +71,22 @@ On Linux, `bkerler/edl` has a `qfil` command for such packages. We did not test 
 **Do not flash many images one after another to "try something".** In the XDA thread, that is how a tablet with a boot loop became a hard brick. Stop, write down exactly what you did, and ask there.
 
 **Before you post logs or screenshots:** remove the serial number, MAC addresses and account names. Never upload your EDL or `persist` backup, not even to someone who offers to help.
+
+## Wi-Fi crashes
+
+On some tablets the Wi-Fi firmware crashes. Our tablet never did, so most of this comes from owners in the [XDA thread](https://xdaforums.com/t/guide-root-gsi-alldocube-iplay-70-mini-ultra-sd7-gen3-global.4754469/).
+
+- **On crDroid without the module**, the whole tablet restarts.
+- **On stock, or with our module v1.6**, Wi-Fi drops and comes back. One owner confirmed that the setting stops the restarts (post #210).
+- **Nothing here stops the crash itself.** It is in the Wi-Fi firmware, which is closed.
+- **Firmware V3.0L.4 will most likely not help.** We compared both packages: the Wi-Fi firmware is the same file (`WLAN.MSL.3.0-00642`), and the driver code is the same. Only the radio calibration file and two hotspot settings changed.
+
+What you can try:
+
+| Try this | Status |
+|---|---|
+| Turn off Wi-Fi 6 on the router and use WPA2 | Reported: the restarts stopped for one owner (post #114, 2.4 GHz) |
+| Use 2.4 GHz instead of 5 GHz | Reported: helped one owner (post #187), not others |
+| Turn off Wi-Fi power saving: `adb shell "su -c 'cmd wifi force-low-latency-mode enabled'"` | The command works on our tablet. Whether it stops the crash is **not tested**. It uses more battery, and a reboot turns it off |
+
+Without our module, you can set the crash recovery yourself and then do a full reboot: `adb shell "su -c 'setprop persist.vendor.ssr.restart_level ALL_ENABLE'"`
